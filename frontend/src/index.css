@@ -1,0 +1,59 @@
+/* Layout wrapper */
+#defaultLayout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8f9fa; /* light gray background */
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+#defaultLayout aside {
+  width: 220px;
+  background-color: #2c3e50; /* dark navy */
+  color: #fff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+#defaultLayout aside a {
+  color: #ecf0f1; /* light gray text */
+  text-decoration: none;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+#defaultLayout aside a:hover {
+  background-color: #34495e; /* hover effect */
+}
+
+/* Content section */
+#defaultLayout .content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+#defaultLayout .content header {
+  background-color: #ffffff;
+  padding: 15px 20px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#defaultLayout .content header div {
+  font-weight: bold;
+  color: #333;
+}
+
+/* Main content */
+#defaultLayout .content main {
+  flex: 1;
+  padding: 20px;
+  background-color: #ffffff;
+}
