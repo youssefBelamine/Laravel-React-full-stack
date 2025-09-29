@@ -4,16 +4,15 @@ import { useStateContext } from "../contexts/ContextProvider";
 
 export default function GuestLayout() {
     const { user, token, setUser, setToken } = useStateContext();
-    setToken("efghdfghdgf");
+
     if (token) {
         return <Navigate to="/" />;
     }
     return (
-        <div>
-            <div>
-                For guest user only
-                <Outlet />
-            </div>
-        </div>
+                <div className="login-signup-form animated fadeInDown">
+                    <div className="form">
+                        <Outlet />
+                    </div>
+                </div>
     );
 }

@@ -1,59 +1,250 @@
+body {
+    margin: 0;
+}
+
 /* Layout wrapper */
 #defaultLayout {
-  display: flex;
-  min-height: 100vh;
-  background-color: #f8f9fa; /* light gray background */
-  font-family: Arial, sans-serif;
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8f9fa; /* light gray background */
+    font-family: Arial, sans-serif;
 }
 
 /* Sidebar */
 #defaultLayout aside {
-  width: 220px;
-  background-color: #2c3e50; /* dark navy */
-  color: #fff;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
+    width: 220px;
+    background-color: #2c3e50; /* dark navy */
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
 }
 
 #defaultLayout aside a {
-  color: #ecf0f1; /* light gray text */
-  text-decoration: none;
-  padding: 10px;
-  margin: 5px 0;
-  border-radius: 6px;
-  transition: background 0.3s ease;
+    color: #ecf0f1; /* light gray text */
+    text-decoration: none;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 6px;
+    transition: background 0.3s ease;
 }
 
 #defaultLayout aside a:hover {
-  background-color: #34495e; /* hover effect */
+    background-color: #34495e; /* hover effect */
 }
 
 /* Content section */
 #defaultLayout .content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Header */
 #defaultLayout .content header {
-  background-color: #ffffff;
-  padding: 15px 20px;
-  border-bottom: 1px solid #ddd;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    background-color: #ffffff;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 #defaultLayout .content header div {
-  font-weight: bold;
-  color: #333;
+    font-weight: bold;
+    color: #333;
 }
 
 /* Main content */
 #defaultLayout .content main {
-  flex: 1;
-  padding: 20px;
-  background-color: #ffffff;
+    flex: 1;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+/* User info container */
+header div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Style for the user name */
+header div:last-child {
+    font-size: 16px;
+}
+
+/* Logout button */
+.btn-logout {
+    padding: 6px 12px;
+    background-color: #e63946;
+    color: white;
+    border-radius: 6px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s ease-in-out;
+}
+
+/* Hover effect */
+.btn-logout:hover {
+    background-color: #d62828;
+}
+
+/* Container */
+.login-signup-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+/* Form box */
+.login-signup-form .form {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 380px;
+    animation: fadeInDown 0.6s ease-in-out;
+}
+
+/* Input fields */
+input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+    box-sizing: border-box; /* ✅ Fix overflow */
+}
+
+.login-signup-form .form input:focus {
+    border-color: #4f46e5;
+}
+
+/* Button */
+.btn {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: #4338ca;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* Message under form */
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+    color: #555;
+}
+
+.message a {
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.message a:hover {
+    text-decoration: underline;
+}
+
+/* Fade in animation */
+@keyframes fadeInDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Title inside the form */
+.title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #333;
+    letter-spacing: 0.5px;
+}
+
+/* Optional: Add subtle underline effect */
+.title::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: #4f46e5; /* same as button color */
+    margin: 8px auto 0; /* center under title */
+    border-radius: 2px;
+    transition: width 0.3s ease-in-out; /* smooth animation */
+}
+
+.title:hover::after {
+    width: 270px;
+}
+
+.form-container {
+    position: relative;
+    max-width: 400px;
+    margin: 50px auto;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+/* Optional: disable button animation */
+button[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.alert {
+    background-color: #f8d7da; /* light red background */
+    color: #721c24; /* dark red text */
+    border: 1px solid #f5c6cb; /* soft border */
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 8px; /* rounded corners */
+    font-size: 14px;
+    line-height: 1.5;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.alert p {
+    margin: 4px 0;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

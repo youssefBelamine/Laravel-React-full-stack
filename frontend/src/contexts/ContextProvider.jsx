@@ -1,7 +1,7 @@
 import { createContext, useContext, useState } from "react";
 
 const StateContext = createContext({
-    currentUser: null,
+    user: null,
     token: null,
     setUser: () => {},
     setToken: () => {}
@@ -9,8 +9,8 @@ const StateContext = createContext({
 
 export const ContextProvider = ({ children }) => {
     const [user, setUser] = useState({});
-    const [token, _setToken] = useState(1234);
-    // localStorage.getItem("ACCESS_TOKEN")
+    const [token, _setToken] = useState(localStorage.getItem("ACCESS_TOKEN"));
+    // 
 
     const setToken = (token) => {
         _setToken(token);

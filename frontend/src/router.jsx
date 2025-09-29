@@ -6,6 +6,7 @@ import NotFound from "./views/NotFound";
 import DefaultLayout from "./components/DefaultLayout";
 import GuestLayout from "./components/GuestLayout";
 import Dashboard from "./views/Dashboard";
+import UserForm from "./views/UserForm";
 
 export const router = createBrowserRouter([
     {
@@ -21,6 +22,14 @@ export const router = createBrowserRouter([
                 element: <Users />,
             },
             {
+                path: "/users/create",
+                element: <UserForm key="userCreate" />,
+            },
+            {
+                path: "/users/:id",
+                element: <UserForm key="userUpdate" />,
+            },
+            {
                 path: "/dashboard",
                 element: <Dashboard />,
             },
@@ -30,7 +39,6 @@ export const router = createBrowserRouter([
         path: "/",
         element: <GuestLayout />,
         children: [
-            
             {
                 path: "/login",
                 element: <Login />,

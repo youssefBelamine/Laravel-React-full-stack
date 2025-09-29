@@ -1,0 +1,120 @@
+/* Container */
+/* div > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+} */
+
+/* Page title */
+h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Add user button */
+.btn-add_ {
+    padding: 8px 16px;
+    background-color: #4f46e5; /* purple */
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.btn-add:hover {
+    background-color: #4338ca;
+}
+
+/* Card */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+    animation: fadeInDownCard 0.5s ease;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    text-align: left;
+    padding: 12px 10px;
+    background-color: #f3f4f6;
+    color: #555;
+    font-weight: 600;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+tbody td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #333;
+}
+
+/* Table row hover */
+tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* Animation */
+@keyframes fadeInDownCard {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Container cell styling */
+td {
+  padding: 8px 12px;
+  text-align: center;
+}
+
+/* Shared button/link styles */
+.create,
+.btn-del {
+  display: inline-block;
+  padding: 6px 12px;
+  margin: 0 4px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Edit link style */
+.create {
+  background-color: #3498db;
+  color: #fff;
+  border: 1px solid #3498db;
+}
+
+.create:hover {
+  background-color: #2980b9;
+  border-color: #2980b9;
+}
+
+/* Delete button style */
+.btn-del {
+  background-color: #e74c3c;
+  color: #fff;
+  border: 1px solid #e74c3c;
+}
+
+.btn-del:hover {
+  background-color: #c0392b;
+  border-color: #c0392b;
+}
