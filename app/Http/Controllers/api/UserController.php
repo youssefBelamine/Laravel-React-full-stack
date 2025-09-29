@@ -29,7 +29,8 @@ class UserController extends Controller
         $data = $request->validated();
         $data["password"] = Hash::make($data["password"]);
         $user = User::create($data);
-        return response(new UserResource($user), 201);
+        // return response(new UserResource($user), 201);
+        return response("New User created successfully", 201);
     }
 
     /**
@@ -50,7 +51,8 @@ class UserController extends Controller
             $data["password"] = Hash::make($data["password"]);
         }
         $user->update($data);
-        return new UserResource($data);
+        // return response(new UserResource($user), 201);
+        return response("A User updated successfully", 200);
     }
 
     /**

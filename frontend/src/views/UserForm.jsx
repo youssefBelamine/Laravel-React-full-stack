@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import axiosClient from "./axios-client";
+import {FadeLoader} from "react-spinners"; // import FadeLoader
+import { useStateContext } from "../contexts/ContextProvider";
 
 export default function UserForm() {
+  const {setNotification} = useStateContext();
     const { id } = useParams();
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState(null);
+    const navigate = useNavigate();
     const [user, setUser] = useState({
         id: null,
         name: "",
@@ -21,19 +25,36 @@ export default function UserForm() {
                 setLoading(true)
                 const { data } = await axiosClient.get(`/users/${id}`);
                 setLoading(false)
-                // console.log(data.data);
+                console.log(data.data);
                 setUser(data.data);
             } catch (error) {
                 setLoading(false)
-                console.log("error XXXX");
                 console.error(error);
             }
         };
         getUser();
     }, []);
 
-    const onSubmit = (ev) => {
+    const onSubmit = async (ev) => {
         ev.preventDefault();
+        try {
+            if (user.id) {
+                const {data} = await axiosClient.put(`/users/${user.id}`, user);
+                setNotification(data)
+                // console.log(data)
+            }else {
+                const {data} = await axiosClient.post("/users", user);
+                setNotification(data)
+                // console.log(data)
+            }
+            navigate("/users");
+        } catch (error) {
+            const response = error.response;
+            if (response && response.status == 422){
+                setErrors(response.data.errors);
+            }
+            console.error(response.data.message);
+        }
 
     }
 
@@ -55,7 +76,9 @@ export default function UserForm() {
                 {user.id && <h1> Update User: {user.name} </h1>}
                 {!user.id && <h1> Create User </h1>}
                 <div className="card animated fadeInDown">
-                    {loading && <div className="text-center">Loading...</div>}
+                    {loading && <div  style={{display: "flex", justifyContent: "center"}}>
+                                          <FadeLoader color="#3498db" height={10} radius={1} margin={0} />
+                                          </div>}
                     {errors && (
                         <div className="alert">
                             {Object.keys(errors).map((key) => (
@@ -63,8 +86,7 @@ export default function UserForm() {
                             ))}
                         </div>
                     )}
-                    {loading && <div className="text-center">Loading...</div>}
-                    {!errors && (
+                    {!loading && (
                         <form onSubmit={onSubmit}>
                             <input
                             name="name"
@@ -82,14 +104,12 @@ export default function UserForm() {
                             />
                             <input
                             name="password"
-                                value={user.password}
                                 onChange={updateUserInfo}
                                 type="password"
                                 placeholder="Password"
                             />
                             <input
                             name="password_confirmation"
-                                value={user.password}
                                 onChange={updateUserInfo}
                                 type="password"
                                 placeholder="Password Confirmation"

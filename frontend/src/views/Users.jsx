@@ -1,20 +1,28 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import axiosClient from "./axios-client";
 import { Link } from "react-router-dom";
 import {FadeLoader} from "react-spinners"; // import FadeLoader
 import "../styles/users.css"
+import { useStateContext } from "../contexts/ContextProvider";
 
 export default function Users() {
+  const {notification, setNotification} = useStateContext();
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(false);
+    const sleep = (t) => new Promise((resolve) => setTimeout(resolve, t));
     useEffect(() => {
+        if (notification){
+          sleep(5000).then(() => setNotification(""));
+          ;
+        }
         getUsers();
     }, []);
+
 
     const getUsers = async () => {
         try {
             setLoading(true);
-            await new Promise((resolve) => setTimeout(resolve, 2000));
+            await sleep(2000);
             setLoading(false);
             const { data } = await axiosClient.get("/users");
             setUsers(data.data);
@@ -31,9 +39,9 @@ export default function Users() {
       try {
         
         setLoading(true);
+        await axiosClient.delete(`/users/${U.id}`);
         await new Promise(resolve => setTimeout(resolve, 2000));
         setLoading(false);
-        await axiosClient.delete(`/users/${U.id}`);
         setUsers(users.filter((user) => user.id != U.id))
       } catch (error) {
         setLoading(false);
@@ -48,6 +56,13 @@ export default function Users() {
                 <h1>Users List</h1>
                 <Link to="create" className="btn-add_">Create user</Link>
             </div>
+
+            {notification && 
+              <ul className="notification">
+                <li> {notification} </li>
+              </ul>
+            }
+
             <div className="card animated fadeInDownCard">
               <table>
                 <thead>
